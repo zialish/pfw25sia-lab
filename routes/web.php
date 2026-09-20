@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\MahasiswaController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/pcr', function () {
+    return 'Selamat Datang di Website Kampus PCR!';
+});
+
+Route::get('/nama/{param1}', function ($param1) {
+    return 'Nama saya: '.$param1;
+});
+
+Route::get('/nim/{param1?}', function ($param1 = '') {
+    return 'NIM saya: '.$param1;
+});
+
+Route::get('/mahasiswa/detail', function () {
+    return view('mahasiswa.detail');
+});
+
+Route::get('/mahasiswa/profile', function () {
+    return view('mahasiswa.profile');
+});
+
+Route::get('/mahasiswa/{param1}', [MahasiswaController::class, 'show']);
+
