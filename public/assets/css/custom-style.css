@@ -1,0 +1,65 @@
+@font-face {
+    font-family: 'Poppins';
+    src: url('../fonts/Poppins-Regular.ttf') format('truetype');
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 70px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #3E97FF, #6BB6FF);
+    color: white;
+}
+
+.hero-section img {
+    width: 130px;
+    margin-bottom: 20px;
+}
+
+.hero-section h1 {
+    margin-bottom: 10px;
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+}
+
+.hero-section p {
+    margin: 0;
+    font-size: 16px;
+    color: #eaf4ff;
+}
+
+/* Card */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h3,
+.card h4 {
+    color: #222;
+}
+
+/* Button */
+.btn-primary {
+    background-color: #3E97FF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.btn-primary:hover {
+    background-color: #267fe0;
+}
