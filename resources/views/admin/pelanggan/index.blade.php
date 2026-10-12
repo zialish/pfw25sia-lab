@@ -353,8 +353,9 @@
                     <p class="mb-0">List data seluruh pelanggan</p>
                 </div>
                 <div>
-                    <a href="" class="btn btn-success text-white"><i class="far fa-question-circle me-1"></i>
-                        Tambah Pelanggan</a>
+                    <a href="{{ route('pelanggan.create') }}" class="btn btn-primary">
+                        Tambah Pelanggan
+                    </a>
                 </div>
             </div>
         </div>
@@ -379,9 +380,9 @@
                                 <tbody>
                                     @foreach ($dataPelanggan as $item)
                                         <tr>
-                                            <td>{{ $item->firstname }}</td>
+                                            <td>{{ $item->first_name }}</td>
                                             <td>{{ $item->last_name }}</td>
-                                            <td>{{ $item->birhday }}</td>
+                                            <td>{{ $item->birthday }}</td>
                                             <td>{{ $item->gender }}</td>
                                             <td>{{ $item->email }}</td>
                                             <td>{{ $item->phone }}</td>
