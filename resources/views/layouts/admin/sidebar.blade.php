@@ -6,14 +6,21 @@
         <ul class="nav flex-column">
             <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <a href="{{ route('dashboard') }}"
-                   class="nav-link text-white {{ request()->routeIs('dashboard') ? 'bg-primary rounded' : '' }}">
+                    class="nav-link text-white {{ request()->routeIs('dashboard') ? 'bg-primary rounded' : '' }}">
                     <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                    <i class="nav-icon bi bi-person"></i>
+                    <p>User</p>
                 </a>
             </li>
 
             <li class="nav-item {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
                 <a href="{{ route('pelanggan.index') }}"
-                   class="nav-link text-white {{ request()->routeIs('pelanggan.*') ? 'bg-primary rounded' : '' }}">
+                    class="nav-link text-white {{ request()->routeIs('pelanggan.*') ? 'bg-primary rounded' : '' }}">
                     <span>Data Pelanggan</span>
                 </a>
             </li>
