@@ -7,20 +7,23 @@
             <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <a href="{{ route('dashboard') }}"
                     class="nav-link text-white {{ request()->routeIs('dashboard') ? 'bg-primary rounded' : '' }}">
+                    <i class="bi bi-speedometer2 me-2"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
 
-            <li class="nav-item">
-                <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
-                    <i class="nav-icon bi bi-person"></i>
-                    <p>User</p>
+            <li class="nav-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                <a href="{{ route('users.index') }}"
+                    class="nav-link text-white {{ request()->routeIs('users.*') ? 'bg-primary rounded' : '' }}">
+                    <i class="bi bi-person me-2"></i>
+                    <span>User</span>
                 </a>
             </li>
 
             <li class="nav-item {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
                 <a href="{{ route('pelanggan.index') }}"
                     class="nav-link text-white {{ request()->routeIs('pelanggan.*') ? 'bg-primary rounded' : '' }}">
+                    <i class="bi bi-people me-2"></i>
                     <span>Data Pelanggan</span>
                 </a>
             </li>
@@ -37,15 +40,64 @@
                     <input type="text" class="form-control" placeholder="Search">
                 </div>
             </form>
+            <div class="dropdown">
+                <button class="btn btn-link text-dark text-decoration-none dropdown-toggle" type="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    {{ Auth::user()->name }}
+                </button>
 
-            <span class="text-dark">Admin</span>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="bi bi-person-circle me-2"></i>
+                            My Profile
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="bi bi-gear me-2"></i>
+                            Settings
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="bi bi-envelope me-2"></i>
+                            Messages
+                        </a>
+                    </li>
+
+                    <li>
+                        <span class="dropdown-item-text">
+                            <i class="bi bi-clock me-2"></i>
+                            {{ session('last_login') ?? 'Waktu login tidak tersedia' }}
+                        </span>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+                        <form method="POST" action="{{ route('auth.logout') }}">
+                            @csrf
+                            <button type="submit" class="dropdown-item">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
 </nav>
 
 <style>
     #sidebarMenu .nav-link {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 8px;
         padding: 10px;
         margin-bottom: 5px;
     }
