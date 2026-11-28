@@ -7,6 +7,9 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AuthController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 
 Route::get('/', function () {
@@ -41,10 +44,28 @@ Route::post('/question/store', [QuestionController::class, 'store'])
     ->name('question.store');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('checkislogin')
     ->name('dashboard');
 
-Route::resource('pelanggan', PelangganController::class);
+Route::middleware(['auth'])->group(function () {
+    // Hanya Super Admin yang dapat mengelola data User
+    Route::middleware(['checkrole:Super Admin'])->group(function () {
+        Route::resource('users', UserController::class);
+    });
 
-Route::resource('users', UserController::class);
+    // Super Admin dan Mitra dapat mengelola data Pelanggan
+    Route::middleware(['checkrole:Super Admin,Mitra'])->group(function () {
+        Route::resource('pelanggan', PelangganController::class);
+    });
+});
+
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('auth.logout');
+
+
 
 
